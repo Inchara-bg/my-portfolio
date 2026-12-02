@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Inchara B G, an Artificial Intelligence and Data Science student.">
+  <title>Inchara B G | Portfolio</title>
+  <style>
+    :root {
+      --navy: #14243b;
+      --blue: #287da5;
+      --sky: #dff1f7;
+      --ink: #263448;
+      --muted: #65748a;
+      --paper: #f7f9fc;
+      --white: #ffffff;
+      --line: #e4eaf1;
+      --shadow: 0 14px 38px rgba(22, 44, 70, .08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .container { width: min(1080px, 90%); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(20, 36, 59, .97);
+      color: var(--white);
+      box-shadow: 0 3px 16px rgba(0,0,0,.10);
+    }
+    .nav-wrap {
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      color: #8ed5ee;
+      font-size: 1.35rem;
+      font-weight: 750;
+      text-decoration: none;
+      letter-spacing: .4px;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 22px; }
+    nav a {
+      color: #eef5fb;
+      text-decoration: none;
+      font-size: .94rem;
+      transition: color .2s ease;
+    }
+    nav a:hover, nav a:focus { color: #8ed5ee; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(130deg, #eaf5fa 0%, #f7f9fc 58%, #e2edf8 100%);
+      padding: 100px 0 92px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      right: -110px;
+      top: -150px;
+      border: 1px solid rgba(40,125,165,.17);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(40,125,165,.035), 0 0 0 75px rgba(40,125,165,.025);
+    }
+    .eyebrow {
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 2.4px;
+      font-weight: 700;
+      font-size: .78rem;
+      margin-bottom: 14px;
+    }
+    h1 {
+      color: var(--navy);
+      font-size: clamp(2.6rem, 7vw, 4.7rem);
+      line-height: 1.1;
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+    }
+    .hero h2 {
+      color: var(--blue);
+      font-size: clamp(1.15rem, 3vw, 1.65rem);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .hero p { max-width: 650px; color: #52647a; font-size: 1.06rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button {
+      display: inline-block;
+      padding: 11px 21px;
+      border-radius: 7px;
+      text-decoration: none;
+      font-weight: 650;
+      border: 1px solid var(--blue);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { background: var(--blue); color: white; }
+    .button.secondary { color: var(--blue); background: transparent; }
+
+    section { padding: 76px 0; }
+    section:nth-of-type(even) { background: var(--white); }
+    .section-heading { text-align: center; margin-bottom: 36px; }
+    .section-heading span {
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: .76rem;
+      font-weight: 750;
+    }
+    .section-heading h2 {
+      color: var(--navy);
+      font-size: clamp(1.8rem, 4vw, 2.35rem);
+      margin-top: 5px;
+    }
+    .section-heading p { color: var(--muted); margin-top: 7px; }
+
+    .about-card, .education-card, .project-card, .contact-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    .about-card { max-width: 820px; margin: 0 auto; padding: 32px; }
+    .about-card p { color: #536277; }
+    .about-card p + p { margin-top: 12px; }
+
+    .education-card {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 30px;
+      border-left: 4px solid var(--blue);
+    }
+    .education-card h3 { color: var(--navy); font-size: 1.2rem; }
+    .education-card .college { color: var(--blue); font-weight: 650; margin-top: 5px; }
+    .education-card .year { color: var(--muted); margin-top: 4px; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 15px;
+    }
+    .skill {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px 14px;
+      text-align: center;
+      color: var(--navy);
+      font-weight: 650;
+      box-shadow: 0 5px 18px rgba(22,44,70,.04);
+    }
+    .interests {
+      margin: 25px auto 0;
+      text-align: center;
+      color: var(--muted);
+      max-width: 780px;
+    }
+    .interests strong { color: var(--navy); }
+
+    .project-card { max-width: 720px; margin: 0 auto; padding: 30px; }
+    .project-number {
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--sky);
+      color: var(--blue);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .project-card h3 { color: var(--navy); font-size: 1.25rem; margin-bottom: 8px; }
+    .project-card p { color: var(--muted); }
+
+    .contact-card {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px;
+      text-align: center;
+    }
+    .contact-card p { color: var(--muted); margin-bottom: 20px; }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .contact-links a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 650;
+      border: 1px solid #cfe2ed;
+      border-radius: 7px;
+      padding: 9px 15px;
+      overflow-wrap: anywhere;
+    }
+    .contact-links a:hover { background: var(--sky); }
+
+    footer {
+      background: var(--navy);
+      color: #dbe6f0;
+      text-align: center;
+      padding: 22px 12px;
+      font-size: .9rem;
+    }
+    footer span { color: #8ed5ee; }
+
+    @media (max-width: 700px) {
+      .nav-wrap { padding: 15px 0; flex-direction: column; }
+      nav { justify-content: center; gap: 10px 16px; }
+      .hero { padding: 76px 0 70px; }
+      section { padding: 58px 0; }
+      .about-card, .project-card, .contact-card { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#home">Inchara B G</a>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <p class="eyebrow">Student • Learner • Future Innovator</p>
+        <h1>Hi, I'm Inchara B G.</h1>
+        <h2>Artificial Intelligence &amp; Data Science Student</h2>
+        <p>
+          Welcome to my portfolio! I'm a student who enjoys exploring
+          technology, learning programming and discovering how Artificial
+          Intelligence and Data Science can be used to solve real-world problems.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore My Work</a>
+          <a class="button secondary" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <span>Get to know me</span>
+          <h2>About Me</h2>
+        </div>
+        <div class="about-card">
+          <p>
+            I'm Inchara B G, a second-year Artificial Intelligence and Data
+            Science student at Sambhram Institute of Technology, Bengaluru.
+          </p>
+          <p>
+            I'm interested in Artificial Intelligence, Data Science,
+            programming and technology. I enjoy learning new concepts,
+            strengthening my technical foundation and applying what I learn
+            through practical projects.
+          </p>
+          <p>
+            I'm always looking forward to gaining knowledge, exploring ideas
+            and growing as a technology student.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-heading">
+          <span>My academic background</span>
+          <h2>Education</h2>
+        </div>
+        <div class="education-card">
+          <h3>Artificial Intelligence and Data Science</h3>
+          <p class="college">Sambhram Institute of Technology, Bengaluru</p>
+          <p class="year">Undergraduate • 2nd Year</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <span>What I'm learning</span>
+          <h2>Technical Skills</h2>
+          <p>Technologies and tools I am developing my skills in.</p>
+        </div>
+        <div class="skills-grid">
+          <div class="skill">C Programming</div>
+          <div class="skill">Java</div>
+          <div class="skill">Python</div>
+          <div class="skill">HTML</div>
+          <div class="skill">Git</div>
+          <div class="skill">GitHub</div>
+        </div>
+        <p class="interests">
+          <strong>Areas of interest:</strong>
+          Artificial Intelligence · Data Science · Programming · Technology
+        </p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <span>What I'm working on</span>
+          <h2>Projects</h2>
+        </div>
+        <article class="project-card">
+          <div class="project-number">01</div>
+          <h3>Plant Care Reminder Application</h3>
+          <p>
+            A project focused on helping users keep track of plant-care
+            activities such as watering, fertilizing and pruning through
+            reminders. This project reflects my interest in creating
+            practical technology solutions.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <span>Let's connect</span>
+          <h2>Contact Me</h2>
+          <p>Feel free to connect with me through email or my profiles.</p>
+        </div>
+        <div class="contact-card">
+          <p>I'm always happy to connect, learn and share ideas.</p>
+          <div class="contact-links">
+            <a href="mailto:incharabg11@gmail.com">Email Me</a>
+            <a href="https://github.com/Inchara-bg" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/inchara-bg-55b023392/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+          <p style="margin-top:18px; margin-bottom:0;">
+            incharabg11@gmail.com
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 <span>Inchara B G</span>. Personal Portfolio.</p>
+  </footer>
+
+</body>
+</html>
